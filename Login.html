@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login, register, or reset your password if forgotten.">
+    <link rel="stylesheet" href="login.css">
+    <script src="script.js"></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">   
+    <title>Login Page</title>
+</head>
+<body>
+    <div class="wrap">
+        <form action="#" method="post">
+            <h1>Login Page
+                <br>
+                <i class="bx bxs-user-circle"></i>            
+            </h1>
+            <div class="input-box">
+                <input type="text" placeholder="Username" required>
+                <i class="bx bxs-user"></i>            
+            </div>
+            <div class="input-box">
+                <input type="password" placeholder="Password" required maxlength="10">
+                <i class="bx bxs-lock-alt"></i>        
+            </div>
+            <div class="remember-forgot">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="Forgot.html">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <div class="register-link">
+                <p>Don't have an account? <a href="Register.html">Register</a></p>
+            </div>
+        </form>
+    </div>
+    <script>document.getElementById("backButton").addEventListener("click", function (event) {
+  event.preventDefault(); // prevents the default link behavior
+  history.back(); // goes back to the previous page
+});
+// Select the form and input fields
+const form = document.querySelector("form");
+const username = document.querySelector('input[type="text"]');
+const password = document.querySelector('input[type="password"]');
+
+// Handle form submission
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); // prevent the page from refreshing
+
+  // Simple validation
+  if (username.value.trim() === "" || password.value.trim() === "") {
+    alert("Please fill in both fields!");
+    return;
+  }
+
+  if (password.value.length < 5) {
+    alert("Password must be at least 5 characters long!");
+    return;
+  }
+
+  // Simulate login success
+  alert(`Welcome back, ${username.value}!`);
+  
+  // You can redirect to another page here if you like
+  // window.location.href = "dashboard.html";
+});
+
+// Optional: Add some fun hover effect on button
+const button = document.querySelector(".btn");
+button.addEventListener("mouseenter", () => {
+  button.style.background = "#ccc";
+});
+button.addEventListener("mouseleave", () => {
+  button.style.background = "#fff";
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
